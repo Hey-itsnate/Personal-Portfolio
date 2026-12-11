@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { base } from '../projects';
+const illustrations = [
+  ['girl-with-a-heart-of-paper.png', 'Girl With a Heart of Paper'],
+  ['fujino-dance.png', 'Fujino Dance'],
+  ['hoyeon-jung.png', 'HoYeon Jung'],
+  ['armor-king.png', 'Armor King'],
+];
+---
+<Layout title="Illustration | Nathaniel Murphy" description="Digital illustrations by Nathaniel Murphy.">
+  <section class="detail">
+    <h1>Illustration</h1>
+    <p class="lede">Character illustrations and studies from Calico Dragon Studio.</p>
+    <div class="grid illustrations">
+      {illustrations.map(([file, title]) => (
+        <figure class="card">
+          <img src={`${base}/media/${file}`} alt={title} loading="lazy" />
+          <figcaption>{title}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <a class="button" href="https://www.deviantart.com/hey-itsnate">More on DeviantArt ↗</a>
+  </section>
+</Layout>
+

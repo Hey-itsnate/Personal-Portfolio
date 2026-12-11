@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { base, projects } from '../../projects';
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<Layout title={`${project.title} | Nathaniel Murphy`} description={project.summary}>
+  <article class="detail">
+    <a href={`${base}/#projects`}>← All projects</a>
+    <header>
+      <p class="eyebrow">{project.context}</p>
+      <h1>{project.title}</h1>
+      <p class="lede">{project.summary}</p>
+      <p class="stack">{project.stack}</p>
+    </header>
+    <p class="detail-copy">{project.detail}</p>
+    {project.link && <a class="button" href={project.link.url}>{project.link.label} <span aria-hidden="true">↗</span></a>}
+    {project.media?.map((image) => <img src={`${base}/media/${image.file}`} alt={image.alt} />)}
+  </article>
+</Layout>
+

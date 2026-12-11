@@ -1,23 +1,26 @@
+---
+import '../styles.css';
+import { base } from '../projects';
+const { title = 'Nathaniel Murphy | Portfolio', description = 'Game and software development projects by Nathaniel Murphy.' } = Astro.props;
+---
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c0d17" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="frame masthead">
+      <a class="brand" href={`${base}/`}>Calico Dragon Dev</a>
+      <nav aria-label="Primary"><a href={`${base}/#projects`}>Projects</a><a href={`${base}/art/`}>Art</a><a href={`${base}/#contact`}>Contact</a></nav>
+    </header>
+    <main class="frame" id="main"><slot /></main>
+    <footer class="frame"><span>Nathaniel Murphy</span><span>Calico Dragon Dev</span></footer>
+  </body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+

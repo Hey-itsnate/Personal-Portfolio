@@ -1,11 +1,51 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { base, projects } from '../projects';
+const [featured, ...other] = projects;
 ---
-
 <Layout>
-	<Welcome />
+  <section class="intro">
+    <div style="display: flex; gap: 20px;">
+      <div>
+        <p class="eyebrow">Game &amp; software development</p>
+        <h1>Nathaniel<br />Murphy<span class="accent">.</span></h1>
+        <p class="lede">I’m a software developer with a passion for creating games and immersive experiences. I build games in Unity and enjoy designing the mechanics and interactions that make a world feel alive. I’m studying software engineering at Sam Houston State University and expect to graduate in Fall 2027.</p>
+      </div>
+      <div style="padding-left: 150px; display: flex; align-items: center; justify-content: center;">
+        <img src={`${base}/media/personal_headshot.jpg`} alt="Profile picture of Nathaniel Murphy" style="width: 260px ; height: 260px; object-fit: cover; border-radius: 50%;" />
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading" class="section-title">Selected projects</h2>
+    <article class="feature">
+      <img src={`${base}/media/catsino.png`} alt={featured.media?.[0].alt} />
+      <div class="feature-copy">
+        <p class="eyebrow">{featured.context}</p>
+        <h3>{featured.title}</h3>
+        <p>{featured.summary}</p>
+        <a class="button" href={`${base}/projects/${featured.slug}/`}>Explore Catsino <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <div class="grid">
+      {other.map((project) => (
+        <article class="card">
+          {project.media && <img src={`${base}/media/${project.media[0].file}`} alt={project.media[0].alt} loading="lazy" />}
+          <div class="card-copy">
+            <p class="eyebrow">{project.context}</p>
+            <h3><a href={`${base}/projects/${project.slug}/`}>{project.title}</a></h3>
+            <p>{project.summary}</p>
+            <p class="stack">{project.stack}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <div><a href="mailto:nathanielmurphy03@gmail.com">Email</a><a href="https://github.com/Hey-itsnate">GitHub ↗</a><a href="https://www.linkedin.com/in/nathaniel-murphy-b88b1629a/">LinkedIn ↗</a></div>
+  </section>
 </Layout>
+
+
