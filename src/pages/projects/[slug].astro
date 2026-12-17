@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ProjectTags from '../../components/ProjectTags.astro';
 import { base, projects } from '../../projects';
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -12,8 +13,12 @@ const { project } = Astro.props;
     <header>
       <p class="eyebrow">{project.context}</p>
       <h1>{project.title}</h1>
+      <ProjectTags origin={project.origin} type={project.type} />
       <p class="lede">{project.summary}</p>
-      <p class="stack">{project.stack}</p>
+      <div class="project-stack">
+        <p class="eyebrow">Project Stack:</p>
+        <p class="stack">{project.stack}</p>
+      </div>
     </header>
     <p class="detail-copy">{project.detail}</p>
     {project.link && <a class="button" href={project.link.url}>{project.link.label} <span aria-hidden="true">↗</span></a>}

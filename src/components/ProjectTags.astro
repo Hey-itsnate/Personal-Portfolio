@@ -1,0 +1,7 @@
+---
+const { origin, type } = Astro.props;
+---
+<ul class="project-tags" aria-label="Project categories">
+  <li class:list={['project-tag', origin.toLowerCase()]}>{origin}</li>
+  <li class="project-tag">{type}</li>
+</ul>

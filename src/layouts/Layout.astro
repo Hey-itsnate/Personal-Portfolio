@@ -14,11 +14,14 @@ const { title = 'Nathaniel Murphy | Portfolio', description = 'Game and software
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+
     <header class="frame masthead">
-      <a class="brand" href={`${base}/`}>Calico Dragon Dev</a>
+      <a class="brand" href={`${base}/`}>Nathaniel Murphy · <span class="brand-secondary"> Calico Dragon Dev </span> </a>
       <nav aria-label="Primary"><a href={`${base}/#projects`}>Projects</a><a href={`${base}/art/`}>Art</a><a href={`${base}/#contact`}>Contact</a></nav>
     </header>
+
     <main class="frame" id="main"><slot /></main>
+    
     <footer class="frame"><span>Nathaniel Murphy</span><span>Calico Dragon Dev</span></footer>
   </body>
 </html>
