@@ -1,11 +1,24 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import type { MarkdownInstance } from 'astro';
 import ProjectTags from '../../components/ProjectTags.astro';
 import { base, projects } from '../../projects';
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
+
+const projectContent = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
+  '../../content/projects/*.md',
+  { eager: true }
+);
+const markdown = projectContent[`../../content/projects/${project.slug}.md`];
+
+if (!markdown) {
+  throw new Error(`Missing Markdown content for ${project.slug}`);
+}
+
+const { Content } = markdown;
 ---
 <Layout title={`${project.title} | Nathaniel Murphy`} description={project.summary}>
   <article class="detail">
@@ -20,7 +33,7 @@ const { project } = Astro.props;
         <p class="stack">{project.stack}</p>
       </div>
     </header>
-    <p class="detail-copy">{project.detail}</p>
+    <div class="project-content"><Content /></div>
     {project.link && <a class="button" href={project.link.url}>{project.link.label} <span aria-hidden="true">↗</span></a>}
     {project.media?.map((image) => <img src={`${base}/media/${image.file}`} alt={image.alt} />)}
   </article>

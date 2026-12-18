@@ -128,6 +128,27 @@ nav { display: flex; gap: 1.25rem; }
   box-shadow: 0 0 0 5px var(--bg);
 }
 
+/* ---------- Homepage primary skills ---------- */
+.primary-skills {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skills-list li {
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  color: var(--muted);
+}
+
 /* ---------- Project cards and featured project ---------- */
 .feature, .card {
   border: 1px solid var(--line);
@@ -197,7 +218,43 @@ nav { display: flex; gap: 1.25rem; }
 .detail { padding-block: 2rem 4rem; max-width: 60rem; }
 .detail header { margin-block: 3rem 2rem; }
 .detail h1 { font-size: clamp(2.75rem, 8vw, 6rem); overflow-wrap: anywhere; }
-.detail-copy { max-width: 43rem; font-size: 1.1rem; }
+.project-content {
+  max-width: 43rem;
+  font-size: 1.1rem;
+  overflow-wrap: break-word;
+}
+
+.project-content h2 {
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin: 2rem 0 .65rem;
+}
+
+.project-content h2:first-child {
+  margin-top: 0;
+}
+
+.project-content h3 {
+  font-size: 1.2rem;
+  margin: 1.5rem 0 .5rem;
+}
+
+.project-content p + p {
+  margin-top: 1rem;
+}
+
+.project-content ul, .project-content ol {
+  padding-left: 1.5rem;
+  margin-block: .75rem 1rem;
+}
+
+.project-content a {
+  color: var(--accent);
+}
+
+.project-content a:hover {
+  color: var(--text);
+}
 .detail img {
   margin-top: 1.5rem;
   border-radius: .75rem;

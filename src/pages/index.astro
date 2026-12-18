@@ -3,6 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import ProjectTags from '../components/ProjectTags.astro';
 import { base, projects } from '../projects';
 const [featured, ...other] = projects;
+const primarySkills = [
+  'C#', 'Unity', 'Game Design', 'Python', 'Java',
+  'Database Design', 'SQL', 'Web Development', 'UI/UX Design',
+];
 ---
 <Layout>
   <section class="intro">
@@ -17,6 +21,13 @@ const [featured, ...other] = projects;
         <a class="button resume-button" href={`${base}/resume.pdf`} target="_blank" rel="noopener">View resume <span aria-hidden="true">↗</span></a>
       </div>
     </div>
+  </section>
+
+  <section class="primary-skills" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" class="section-title">My primary skills include</h2>
+    <ul class="skills-list">
+      {primarySkills.map((skill) => <li>{skill}</li>)}
+    </ul>
   </section>
 
   <section id="projects" aria-labelledby="projects-heading">
