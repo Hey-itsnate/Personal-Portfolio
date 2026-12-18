@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectTags from './ProjectTags.astro';
+import { base, projects, projectCategories } from '../projects';
+
+interface Props {
+  category?: 'All' | 'Academic' | 'Personal';
+}
+
+const { category = 'All' } = Astro.props;
+const visibleProjects = category === 'All'
+  ? projects
+  : projects.filter((project) => project.origin === category);
+const title = category === 'All' ? 'All Projects' : `${category} Projects`;
+---
+<Layout title={`${title} | Nathaniel Murphy`}>
+  <section class="project-directory" aria-labelledby="directory-heading">
+    <header class="directory-heading">
+      <h1 id="directory-heading">{title}<span class="accent">.</span></h1>
+      <nav class="project-filters" aria-label="Filter projects">
+        {projectCategories.map((filter) => (
+          <a
+            href={`${base}/projects/${filter.path}`}
+            aria-current={category === filter.category ? 'page' : undefined}
+          >{filter.label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <div class="project-gallery">
+      {visibleProjects.map((project) => (
+        <article class="gallery-project" data-project={project.slug}>
+          <div class="gallery-copy">
+            <ProjectTags origin={project.origin} type={project.type} />
+            <p class="eyebrow">{project.context}</p>
+            <h2><a href={`${base}/projects/${project.slug}/`}>{project.title}</a></h2>
+            <p>{project.summary}</p>
+            <p class="stack">{project.stack}</p>
+            <a class="button" href={`${base}/projects/${project.slug}/`}>Learn more</a>
+          </div>
+          {project.media?.length > 0 && (
+            <div class="gallery-media" role="group" aria-label={`${project.title} screenshots`} tabindex={project.media.length > 1 ? 0 : undefined}>
+              {project.media.map((image) => (
+                <a href={`${base}/projects/${project.slug}/`}>
+                  <img src={`${base}/media/${image.file}`} alt={image.alt} loading="lazy" />
+                </a>
+              ))}
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>
+

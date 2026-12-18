@@ -1,6 +1,6 @@
 ---
 import '../styles.css';
-import { base } from '../projects';
+import { base, projectCategories } from '../projects';
 const { title = 'Nathaniel Murphy | Portfolio', description = 'Game and software development projects by Nathaniel Murphy.' } = Astro.props;
 ---
 <!doctype html>
@@ -17,7 +17,18 @@ const { title = 'Nathaniel Murphy | Portfolio', description = 'Game and software
 
     <header class="frame masthead">
       <a class="brand" href={`${base}/`}>Nathaniel Murphy · <span class="brand-secondary"> Calico Dragon Dev </span> </a>
-      <nav aria-label="Primary"><a href={`${base}/#projects`}>Projects</a><a href={`${base}/art/`}>Art</a><a href={`${base}/#contact`}>Contact</a></nav>
+      <nav aria-label="Primary">
+        <details class="projects-menu">
+          <summary>Projects <span aria-hidden="true">⌄</span></summary>
+          <ul>
+            {projectCategories.map((filter) => (
+              <li><a href={`${base}/projects/${filter.path}`}>{filter.label}</a></li>
+            ))}
+          </ul>
+        </details>
+        <a href={`${base}/art/`}>Art</a>
+        <a href={`${base}/#contact`}>Contact</a>
+      </nav>
     </header>
 
     <main class="frame" id="main"><slot /></main>

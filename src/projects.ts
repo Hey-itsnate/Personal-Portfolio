@@ -1,6 +1,6 @@
 export const projects = [
   {
-    slug: 'catsino', title: 'Catsino', origin: 'Personal', type: 'Video Game', context: 'In development',
+    slug: 'catsino', featuredHighlights: ['Randomized score conditions and turn-based gameplay', 'Customizable card suits, backs and playing board'], title: 'Catsino', origin: 'Personal', type: 'Video Game', context: 'In development',
     stack: 'Unity · C# · UI/UX · Game design',
     summary: 'Catsino is a solo-developed, cat-themed single-player card game heavily inspired by Balatro and Luigi’s Casino.',
     media: [
@@ -28,7 +28,7 @@ export const projects = [
     summary: 'A desktop prototype for connecting animal profiles, appointments, medical records, and prescriptions.',
     media: [
       { file: 'hope-haven-multi-window.png', alt: 'Hope Haven DB interface with multiple windows' },
-      { file: 'hope-haven-Appointments-For-Coolper.png', alt: 'Hope Haven DB appointments interface showing a list of appointments for a specific animal' }
+      { file: 'hope-haven-Appointments-For-Cooper.png', alt: 'Hope Haven DB appointments interface showing a list of appointments for a specific animal' }
     ],
   },
   {
@@ -49,7 +49,7 @@ export const projects = [
     ],
   },
   {
-    slug: 'shsu-rl-records', title: 'SHSU RL Records', origin: 'Personal', type: 'Web App', context: 'SHSU Rocket League',
+    slug: 'shsu-rl-records', featuredHighlights: ['Season history, team and player records', 'Source-linked replay statistics and transparent recognition criteria'], title: 'SHSU RL Records', origin: 'Personal', type: 'Web App', context: 'SHSU Rocket League',
     stack: 'Python · SQLite · Flask · GitHub Pages',
     summary: 'A public record book for SHSU Rocket League with season history, player and team records, and links to source replays.',
     link: { url: 'https://hey-itsnate.github.io/SHSU-RL-Records/', label: 'Open the record book' },
@@ -61,3 +61,9 @@ export const projects = [
 
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
+
+export const projectCategories = [
+  { category: 'All', label: 'All projects', path: '' },
+  { category: 'Academic', label: 'Academic', path: 'academic/' },
+  { category: 'Personal', label: 'Personal', path: 'personal/' },
+] as const;

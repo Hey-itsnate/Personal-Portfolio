@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ProjectTags from '../components/ProjectTags.astro';
 import { base, projects } from '../projects';
-const [featured, ...other] = projects;
+const featuredProjects = projects.filter((project) => project.featuredHighlights);
 const primarySkills = [
   'C#', 'Unity', 'Game Design', 'Python', 'Java',
   'Database Design', 'SQL', 'Web Development', 'UI/UX Design',
@@ -31,38 +31,39 @@ const primarySkills = [
   </section>
 
   <section id="projects" aria-labelledby="projects-heading">
-    <h2 id="projects-heading" class="section-title">My projects</h2>
-    <article class="feature">
-      <img src={`${base}/media/catsino.png`} alt={featured.media?.[0].alt} />
-      <div class="feature-copy">
-        <h3>{featured.title}</h3>
-        <ProjectTags origin={featured.origin} type={featured.type} />
-        <p class="eyebrow">{featured.context}</p>
-        
-        
-        <p>{featured.summary}</p>
-        <p class="stack">{featured.stack}</p>
-        <a class="button" href={`${base}/projects/${featured.slug}/`}>Explore Catsino <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-
-    <div class="grid">
-      {other.map((project) => (
-        <article class="card">
-          {project.media && <img src={`${base}/media/${project.media[0].file}`} alt={project.media[0].alt} loading="lazy" />}
-          <div class="card-copy">
+    <h2 id="projects-heading" class="section-title">Featured projects</h2>
+    <div class="featured-projects">
+      {featuredProjects.map((project) => (
+        <article class="feature">
+          {project.media?.[0] && (
+            <a class="feature-image" href={`${base}/projects/${project.slug}/`}>
+              <img src={`${base}/media/${project.media[0].file}`} alt={project.media[0].alt} loading="lazy" />
+            </a>
+          )}
+          <div class="feature-copy">
             <ProjectTags origin={project.origin} type={project.type} />
             <p class="eyebrow">{project.context}</p>
-            
-            <h3><a href={`${base}/projects/${project.slug}/`}>{project.title}</a></h3>
-            
+            <h3>{project.title}</h3>
             <p>{project.summary}</p>
+            <ul class="feature-highlights">
+              {project.featuredHighlights?.map((highlight) => <li>{highlight}</li>)}
+            </ul>
             <p class="stack">{project.stack}</p>
+            <a class="button" href={`${base}/projects/${project.slug}/`}>Explore project</a>
+            {project.link && <a class="feature-external" href={project.link.url}>{project.link.label} ↗</a>}
           </div>
         </article>
       ))}
     </div>
+    <section class="browse-projects" aria-labelledby="browse-heading">
+      <div>
+        <h2 id="browse-heading">Check out the rest of my projects</h2>
+        <p>Explore my personal and academic work.</p>
+      </div>
+      <a class="button" href={`${base}/projects/`}>View all projects</a>
+    </section>
   </section>
+
   <section class="contact" id="contact" aria-labelledby="contact-heading">
     <h2 id="contact-heading">Contact</h2>
     <div><a href="mailto:nathanielmurphy03@gmail.com">Email</a><a href="https://github.com/Hey-itsnate">GitHub ↗</a><a href="https://www.linkedin.com/in/nathaniel-murphy-b88b1629a/">LinkedIn ↗</a><a href={`${base}/resume.pdf`} target="_blank" rel="noopener">My Resume (PDF) ↗</a></div>

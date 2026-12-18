@@ -1,7 +1,12 @@
 ---
+import { base } from '../projects';
+
 const { origin, type } = Astro.props;
+const categoryPath = origin.toLowerCase();
 ---
 <ul class="project-tags" aria-label="Project categories">
-  <li class:list={['project-tag', origin.toLowerCase()]}>{origin}</li>
+  <li>
+    <a class:list={['project-tag', categoryPath]} href={`${base}/projects/${categoryPath}/`}>{origin}</a>
+  </li>
   <li class="project-tag">{type}</li>
 </ul>

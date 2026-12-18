@@ -22,7 +22,7 @@ const { Content } = markdown;
 ---
 <Layout title={`${project.title} | Nathaniel Murphy`} description={project.summary}>
   <article class="detail">
-    <a href={`${base}/#projects`}>← All projects</a>
+    <a href={`${base}/projects/`}>← All projects</a>
     <header>
       <p class="eyebrow">{project.context}</p>
       <h1>{project.title}</h1>
@@ -34,7 +34,7 @@ const { Content } = markdown;
       </div>
     </header>
     <div class="project-content"><Content /></div>
-    {project.link && <a class="button" href={project.link.url}>{project.link.label} <span aria-hidden="true">↗</span></a>}
+    {project.link && <a class="button" href={project.link.url}>{project.link.label} </a>}
     {project.media?.map((image) => <img src={`${base}/media/${image.file}`} alt={image.alt} />)}
   </article>
 </Layout>
